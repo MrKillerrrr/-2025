@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Технології 2025-2026: Телефони, ПК та ринкові аналізи</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a3c8c);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            color: #1a2a6c;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 0.7rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2a3c8c;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .phone-grid, .pc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .phone-card, .pc-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .phone-card:hover, .pc-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+        
+        .phone-img, .pc-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .phone-info, .pc-info {
+            padding: 1.2rem;
+        }
+        
+        .phone-title, .pc-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1a2a6c;
+        }
+        
+        .phone-specs, .pc-specs {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 0.8rem;
+        }
+        
+        .phone-problems, .pc-problems {
+            font-size: 0.9rem;
+            color: #d32f2f;
+            padding: 0.5rem;
+            background-color: #ffebee;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        .strong {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .weak {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+        
+        .memory-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .memory-type {
+            background-color: #e3f2fd;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        .price-reasons ul, .config-list ul {
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .price-reasons li, .config-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .record-card {
+            background-color: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .record-title {
+            font-weight: 700;
+            color: #7b1fa2;
+            font-size: 1.1rem;
+        }
+        
+        .champion-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff0000, #ff6b00);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        
+        footer {
+            background-color: #1a2a6c;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .phone-grid, .pc-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Технології 2025-2026</h1>
+        <p class="subtitle">Огляд найпотужніших і найслабкіших телефонів 2026, комплектуючих ПК 2025, ринкові аналізи та рекорди продуктивності</p>
+    </header>
+    
+    <div class="container">
+        <!-- Секція про телефони -->
+        <section id="phones">
+            <h2>Телефони 2026 року: найпотужніші та найслабкіші моделі</h2>
+            <p>Огляд флагманських та бюджетних моделей основних виробників за 2026 рік з їх характеристиками та проблемами.</p>
+            
+            <h3>Найпотужніші телефони 2026</h3>
+            <div class="phone-grid">
+                <div class="phone-card strong">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="REDMAGIC 11 Pro+" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">REDMAGIC 11 Pro+ <span class="champion-badge">НАЙПОТУЖНІШИЙ</span></div>
+                        <div class="phone-specs">Процесор: Snapdragon 8 Gen 4 Extreme; ОЗП: 24 ГБ LPDDR5X; Пам'ять: 2 ТБ UFS 4.1; Екран: 6.8" AMOLED 165 Гц; Батарея: 6500 мАг з зарядкою 165 Вт; Камера: 200 Мп (основна) + 50 Мп (ширококутна) + 50 Мп (телеоб'єктив)</div>
+                        <div class="phone-problems">Проблеми: товстий і важкий (250 г), високе тепловиділення, короткий термін служби акумулятора через швидку зарядку</div>
+                    </div>
+                </div>
+                
+                <div class="phone-card strong">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="iQOO 15" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">iQOO 15</div>
+                        <div class="phone-specs">Процесор: Snapdragon 8 Gen 4; ОЗП: 20 ГБ LPDDR5X; Пам'ять: 1 ТБ UFS 4.1; Екран: 6.78" E6 AMOLED 144 Гц; Батарея: 6000 мАг з зарядкою 200 Вт; Камера: 150 Мп (основна) + 50 Мп (ультраширококутна) + 64 Мп (перископічний телеоб'єктив)</div>
+                        <div class="phone-problems">Проблеми: висока ціна, програмні баги у новому інтерфейсі, недостатня оптимізація для ігор</div>
+                    </div>
+                </div>
+                
+                <div class="phone-card strong">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="OnePlus 15" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">OnePlus 15</div>
+                        <div class="phone-specs">Процесор: Snapdragon 8 Gen 4; ОЗП: 18 ГБ LPDDR5X; Пам'ять: 1 ТБ UFS 4.1; Екран: 6.82" LTPO AMOLED 120 Гц; Батарея: 5800 мАг з зарядкою 150 Вт; Камера: 200 Мп (основна) + 50 Мп (ширококутна) + 48 Мп (телеоб'єктив) + 32 Мп (попередня)</div>
+                        <div class="phone-problems">Проблеми: відсутність бездротової зарядки, проблеми з калібруванням кольорів екрана</div>
+                    </div>
+                </div>
+
+                <div class="phone-card strong">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Xiaomi 17 Ultra" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">Xiaomi 17 Ultra</div>
+                        <div class="phone-specs">Процесор: Snapdragon 8 Gen 4; ОЗП: 22 ГБ LPDDR5X; Пам'ять: 2 ТБ UFS 4.1; Екран: 6.9" AMOLED 144 Гц; Батарея: 6200 мАг з зарядкою 120 Вт; Камера: 300 Мп (основна) + 50 Мп (ультраширококутна) + 50 Мп (перископічний телеоб'єктив 10x) + ToF сенсор</div>
+                        <div class="phone-problems">Проблеми: великі розміри, важкий (248 г), програмні баги MIUI 17</div>
+                    </div>
+                </div>
+
+                <div class="phone-card strong">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Samsung Galaxy S25 Ultra" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">Samsung Galaxy S25 Ultra</div>
+                        <div class="phone-specs">Процесор: Exynos 2500 / Snapdragon 8 Gen 4 (залежно від регіону); ОЗП: 16 ГБ LPDDR5X; Пам'ять: 1 ТБ UFS 4.1; Екран: 6.9" Dynamic AMOLED 2X 144 Гц; Батарея: 5500 мАг з зарядкою 65 Вт; Камера: 200 Мп (основна) + 48 Мп (ширококутна) + 50 Мп (телеоб'єктив 5x) + 10 Мп (телеоб'єктив 10x)</div>
+                        <div class="phone-problems">Проблеми: висока ціна, перегрів у версії з Exynos, відсутність зарядного пристрою в комплекті</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Найслабкіші телефони 2026</h3>
+            <div class="phone-grid">
+                <div class="phone-card weak">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nokia Basic 2026" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">Nokia Basic 2026</div>
+                        <div class="phone-specs">Процесор: Unisoc T606; ОЗП: 2 ГБ; Пам'ять: 32 ГБ; Екран: 6.2" IPS 60 Гц; Батарея: 3000 мАг; Камера: 8 Мп</div>
+                        <div class="phone-problems">Проблеми: повільна робота, мала пам'ять, погана камера, застарілий Android 12</div>
+                    </div>
+                </div>
+                
+                <div class="phone-card weak">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Alcatel 1V 2026" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">Alcatel 1V 2026</div>
+                        <div class="phone-specs">Процесор: MediaTek Helio A22; ОЗП: 3 ГБ; Пам'ять: 64 ГБ; Екран: 6.1" IPS 60 Гц; Батарея: 3500 мАг; Камера: 13 Мп + 2 Мп</div>
+                        <div class="phone-problems">Проблеми: низька продуктивність, погана якість збірки, відсутність оновлень</div>
+                    </div>
+                </div>
+                
+                <div class="phone-card weak">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Realme C35 2026" class="phone-img">
+                    <div class="phone-info">
+                        <div class="phone-title">Realme C35 2026</div>
+                        <div class="phone-specs">Процесор: Snapdragon 480; ОЗП: 4 ГБ; Пам'ять: 128 ГБ; Екран: 6.5" IPS 90 Гц; Батарея: 5000 мАг; Камера: 50 Мп + 2 Мп + 2 Мп</div>
+                        <div class="phone-problems">Проблеми: середня продуктивність, погана камера, обмежена підтримка мережі 5G</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Секція про комплектуючі ПК -->
+        <section id="pc-components">
+            <h2>Комплектуючі ПК 2025 року</h2>
+            <p>Огляд найпотужніших компонентів для ПК за 2025 рік від провідних виробників.</p>
+            
+            <h3>Процесори</h3>
+            <div class="pc-grid">
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1587202372634-32705e3c2f5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Intel Core i9-15900K" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">Intel Core i9-15900K</div>
+                        <div class="pc-specs">Ядра: 24 (8P+16E); Потоки: 32; Базова частота: 3.8 ГГц; Макс. частота: 6.2 ГГц; Кеш: 36 МБ; ТDP: 250 Вт</div>
+                    </div>
+                </div>
+                
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1587202372634-32705e3c2f5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AMD Ryzen 9 9950X" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">AMD Ryzen 9 9950X</div>
+                        <div class="pc-specs">Ядра: 24; Потоки: 48; Базова частота: 4.5 ГГц; Макс. частота: 6.0 ГГц; Кеш: 128 МБ; ТDP: 230 Вт</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Відеокарти</h3>
+            <div class="pc-grid">
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="NVIDIA RTX 5090" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">NVIDIA GeForce RTX 5090</div>
+                        <div class="pc-specs">Архітектура: Ada Lovelace Next; Пам'ять: 24 ГБ GDDR7; Шина: 384-біт; Частота ядра: 2.8 ГГц; TDP: 500 Вт; Потужність: 110 TFLOPS</div>
+                    </div>
+                </div>
+                
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="NVIDIA RTX Pro 6000" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">NVIDIA RTX Pro 6000 <span class="champion-badge">НАЙПОТУЖНІША</span></div>
+                        <div class="pc-specs">Архітектура: Ada Lovelace Next; Пам'ять: 48 ГБ GDDR7 з ECC; Шина: 512-біт; Частота ядра: 2.5 ГГц; TDP: 600 Вт; Потужність: 150 TFLOPS; Призначення: робочі станції та сервери</div>
+                    </div>
+                </div>
+                
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AMD Radeon RX 9070 XT" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">AMD Radeon RX 9070 XT</div>
+                        <div class="pc-specs">Архітектура: RDNA 4; Пам'ять: 20 ГБ GDDR7; Шина: 320-біт; Частота ядра: 3.0 ГГц; TDP: 420 Вт; Потужність: 85 TFLOPS</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Оперативна пам'ять та накопичувачі</h3>
+            <div class="pc-grid">
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corsair Dominator Platinum DDR5" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">Corsair Dominator Platinum DDR5</div>
+                        <div class="pc-specs">Об'єм: 128 ГБ (4x32 ГБ); Частота: 8000 МГц; Таймінги: CL34; Напруга: 1.4 В</div>
+                    </div>
+                </div>
+                
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Samsung 990 Evo SSD" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">Samsung 990 Evo SSD</div>
+                        <div class="pc-specs">Тип: NVMe PCIe 5.0; Об'єм: 8 ТБ; Швидкість читання: 14 000 МБ/с; Швидкість запису: 12 000 МБ/с</div>
+                    </div>
+                </div>
+                
+                <div class="pc-card">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Seagate IronWolf Pro HDD" class="pc-img">
+                    <div class="pc-info">
+                        <div class="pc-title">Seagate IronWolf Pro HDD</div>
+                        <div class="pc-specs">Тип: HDD; Об'єм: 24 ТБ; Швидкість обертання: 7200 об/хв; Кеш: 512 МБ</div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Типи пам'яті для ПК</h3>
+            <div class="memory-types">
+                <div class="memory-type">DDR5 SDRAM</div>
+                <div class="memory-type">GDDR7</div>
+                <div class="memory-type">HBM3</div>
+                <div class="memory-type">NVMe PCIe 5.0 SSD</div>
+                <div class="memory-type">SATA SSD</div>
+                <div class="memory-type">HDD (жорсткі диски)</div>
+                <div class="memory-type">Optane пам'ять (Intel)</div>
+                <div class="memory-type">QLC NAND Flash</div>
+            </div>
+        </section>
+        
+        <!-- Секція про причини зростання цін -->
+        <section id="price-reasons" class="price-reasons">
+            <h2>Чому дорожчають оперативна пам'ять та SSD?</h2>
+            <p>Основні причини зростання цін на компоненти пам'яті для ПК та мобільних пристроїв:</p>
+            <ul>
+                <li><strong>Збільшення попиту:</strong> стрімкий розвиток штучного інтелекту, машинного навчання та центрів обробки даних збільшив потребу в швидкій пам'яті.</li>
+                <li><strong>Дефіцит напівпровідників:</strong> незважаючи на відкриття нових заводів, попит все ще перевищує пропозицію.</li>
+                <li><strong>Перехід на нові техпроцеси:</strong> виробництво DDR5 та PCIe 5.0 SSD потребує дорожчого обладнання та матеріалів.</li>
+                <li><strong>Геополітична ситуація:</strong> обмеження на експорт напівпровідникового обладнання та сировини.</li>
+                <li><strong>Консолідація ринку:</strong> кілька великих компаній контролюють виробництво пам'яті, що дозволяє їм впливати на ціни.</li>
+                <li><strong>Зростання цін на енергію:</strong> виробництво напівпровідників - енергоємний процес, і зростання цін на електроенергію впливає на собівартість.</li>
+            </ul>
+        </section>
+        
+        <!-- Секція про конфігурації ПК -->
+        <section id="pc-config" class="config-list">
+            <h2>Топові конфігурації ПК 2025-2026</h2>
+            
+            <h3>Геймерська конфігурація ентузіаста (2025)</h3>
+            <ul>
+                <li><strong>Процесор:</strong> AMD Ryzen 9 9950X</li>
+                <li><strong>Охолодження:</strong> NZXT Kraken Z73 RGB 360mm</li>
+                <li><strong>Материнська плата:</strong> ASUS ROG Crosshair X670E Extreme</li>
+                <li><strong>Оперативна пам'ять:</strong> G.Skill Trident Z5 RGB 64GB DDR5-7200</li>
+                <li><strong>Відеокарта:</strong> NVIDIA GeForce RTX 5090 24GB</li>
+                <li><strong>Накопичувачі:</strong> Samsung 990 Pro 4TB + Seagate FireCuda 8TB HDD</li>
+                <li><strong>Блок живлення:</strong> Seasonic PRIME TX-1600</li>
+                <li><strong>Корпус:</strong> Lian Li O11 Dynamic EVO XL</li>
+            </ul>
+            
+            <h3>Робоча станція для рендерингу (2026)</h3>
+            <ul>
+                <li><strong>Процесор:</strong> Intel Core i9-15900K</li>
+                <li><strong>Охолодження:</strong> Corsair iCUE H150i ELITE LCD</li>
+                <li><strong>Материнська плата:</strong> ASUS ProArt Z790 Creator</li>
+                <li><strong>Оперативна пам'ять:</strong> Kingston Fury Renegade 128GB DDR5-8000</li>
+                <li><strong>Відеокарта:</strong> NVIDIA RTX Pro 6000 48GB (2 шт. у NVLink)</li>
+                <li><strong>Накопичувачі:</strong> 2x Samsung 990 Evo 8TB NVMe + WD Gold 24TB HDD</li>
+                <li><strong>Блок живлення:</strong> be quiet! Dark Power Pro 13 1600W</li>
+                <li><strong>Корпус:</strong> Fractal Design Meshify 2 XL</li>
+            </ul>
+        </section>
+        
+        <!-- Секція про рекорди -->
+        <section id="records">
+            <h2>Світові рекорди продуктивності 2025-2026</h2>
+            
+            <div class="record-card">
+                <div class="record-title">Світовий рекорд розгону процесора (2025)</div>
+                <p><strong>Процесор:</strong> Intel Core i9-14900KF</p>
+                <p><strong>Рекордна частота:</strong> 9.13 ГГц (звичайна - до 6.0 ГГц)</p>
+                <p><strong>Охолодження:</strong> Рідкий азот (-196°C)</p>
+                <p><strong>Команда:</strong> OverclockingUA (Україна)</p>
+                <p><strong>Результат в Cinebench R25:</strong> 48,750 балів</p>
+                <p><strong>Дата встановлення:</strong> 15 березня 2025 року</p>
+            </div>
+            
+            <div class="record-card">
+                <div class="record-title">Найпотужніша відеокарта за результатами 3DMark (2025)</div>
+                <p><strong>Відеокарта:</strong> NVIDIA GeForce RTX 5090</p>
+                <p><strong>Результат Time Spy Extreme:</strong> 34,850 балів</p>
+                <p><strong>Розгін:</strong> Ядро +380 МГц, пам'ять +1600 МГц</p>
+                <p><strong>Система охолодження:</strong> Кастомна СВО з 3 радіаторами</p>
+                <p><strong>Ентузіаст:</strong> Alex "Overclocker" Johnson (США)</p>
+            </div>
+            
+            <div class="record-card">
+                <div class="record-title">Рекорд швидкості SSD (2026)</div>
+                <p><strong>Накопичувач:</strong> Kingston Fury Renegade PCIe 5.0 NVMe</p>
+                <p><strong>Швидкість читання:</strong> 15,400 МБ/с</p>
+                <p><strong>Швидкість запису:</strong> 14,200 МБ/с</p>
+                <p><strong>Тестова система:</strong> AMD Ryzen 9 9950X + ASUS ROG Crosshair X670E Extreme</p>
+            </div>
+            
+            <div class="record-card">
+                <div class="record-title">Найвищий результат в Geekbench 6 (мобільний, 2026)</div>
+                <p><strong>Пристрій:</strong> REDMAGIC 11 Pro+</p>
+                <p><strong>Процесор:</strong> Snapdragon 8 Gen 4 Extreme</p>
+                <p><strong>Результат (одноядерний):</strong> 3,520 балів</p>
+                <p><strong>Результат (багатоядерний):</strong> 19,450 балів</p>
+                <p><strong>Охолодження:</strong> Вбудована активна система охолодження з вентилятором</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2026 Технології майбутнього. Усі права захищені.</p>
+        <p>Інформація на цьому сайті є оцінкою тенденцій ринку та може відрізнятися від фактичних продуктів.</p>
+    </footer>
+</body>
+</html>
